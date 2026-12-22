@@ -1,0 +1,102 @@
+@import 'fonts.css';
+
+* {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-kerning: none;
+  }
+
+  h2 {
+    font-family: var(--font-sans);
+  }
+
+  p {
+    font-family: var(--font-sans);
+  }
+  
+  .header-links {
+    font-family: CascadiaCodeNF;
+    margin-top: 14pt;
+    display: flex;
+    gap: 6pt;
+  }
+
+  img#face {
+    flex: 0 0 25%;
+    width: 25%;
+    max-width: 400px;
+    min-width: 120px;
+    height: auto;
+    justify-content: right;
+    object-fit: contain;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: #7a7;
+
+  &:visited {
+    color: #7a7;
+  }
+
+  &:hover {
+    color: #464;
+  }
+}
+
+.name-wave:hover span {
+  display: inline-block;
+  animation: weight-wave 2s ease-in-out;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+
+main {
+  font-family: var(--font-body);
+
+  h3 {
+    margin: 28pt 0 10pt 0;
+    font-weight: 660;
+  }
+
+  ul,
+  ol {
+    padding-left: 2em;
+  }
+}
+
+.useless-css:hover {
+  font-family: 'Comic Sans MS';
+  font-size: 12pt;
+  animation: rainbow 2s linear infinite;
+}
+
+@keyframes weight-wave {
+  0%, 100% {font-weight: 500;}
+  25%      {font-weight: 900;}
+  50%      {font-weight: 500;}
+  75%      {font-weight: 100;}
+}
+
+@keyframes rainbow {
+  0%, 100% {color: #f00;}
+  20%      {color: #ff0;}
+  40%      {color: #0f0;}
+  60%      {color: #0ff;}
+  80%      {color: #00f;}
+}

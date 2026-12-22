@@ -1,0 +1,84 @@
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: InterVariable;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/InterVariable-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: NotoSansCJKKR;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cjk/NotoSansCJKkr-VF.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: NotoSerifCJKKR;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/noto-serif-cjk/NotoSerifCJKkr-VF.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: CMUSerif;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cmu/cmunrm.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: CMUSerif;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cmu/cmunti.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: CMUSerif;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/cmu/cmunbx.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: CMUSerif;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/cmu/cmunbi.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: CascadiaCodeNF;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("../fonts/cascadia-code/CascadiaCodeNF.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: CascadiaCodeNF;
+  font-style: italic;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("../fonts/cascadia-code/CascadiaCodeNFItalic.woff2") format("woff2");
+}
+
+
+:root {
+  --font-serif: 'CMUSerif', 'NotoSerifCJKKR', 'Times New Roman', serif;
+  --font-sans:  'InterVariable', 'NotoSansCJKKR', sans-serif;
+  --font-mono:  'CascadiaCodeNF', monospace;
+}
