@@ -1,102 +1,300 @@
-@import 'fonts.css';
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: InterVariable;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/InterVariable-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: NotoSansCJKKR;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cjk/NotoSansCJKkr-VF.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: NotoSerifCJKKR;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/noto-serif-cjk/NotoSerifCJKkr-VF.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: MLModern;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ml-modern/mlmroman10-regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: MLModern;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ml-modern/mlmroman10-italic.otf") format("opentype");
+}
+
+@font-face {
+  font-family: MLModern;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ml-modern/mlmroman10-bold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: MLModern;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ml-modern/mlmroman10-bolditalic.otf") format("opentype");
+}
+
+@font-face {
+  font-family: CascadiaCodeNF;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("../fonts/cascadia-code/CascadiaCodeNF.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: CascadiaCodeNF;
+  font-style: italic;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("../fonts/cascadia-code/CascadiaCodeNFItalic.woff2") format("woff2");
+}
+
+:root {
+  --font-serif: 'MLModern', 'NotoSerifCJKKR', 'Times New Roman', serif;
+  --font-sans: 'InterVariable', 'NotoSansCJKKR', sans-serif;
+  --font-mono: 'CascadiaCodeNF', monospace;
+
+  --body-padding: clamp(1rem, 4vw, 4rem);
+
+  --accent-color: #696;
+  --accent-heavy-color: #464;
+  --accent-alt-color: rgb(227, 150, 202);
+  --accent-alt-heavy-color: rgb(188, 99, 160);
+
+  font-size: 11pt;
+
+  @media screen and (min-width: 690px) {
+    font-size: clamp(11pt, 2vw, 14pt);
+  }
+}
+
+.desktop-only {
+  display: none; 
+  @media screen and (min-width: 690px) {
+    display: initial;
+  }
+}
+
+.mobile-only {
+  @media screen and (min-width: 690px) {
+    display: none;
+  }
+}
 
 * {
-  padding: 0;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  font-family: var(--font-sans);
-}
-
-header {
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  flex-direction: column;
 
-  h1 {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    font-kerning: none;
-  }
+  padding: var(--body-padding);
 
-  h2 {
-    font-family: var(--font-sans);
-  }
+  font-family: var(--font-serif);
+  line-height: 1.75;
 
-  p {
-    font-family: var(--font-sans);
-  }
-  
-  .header-links {
-    font-family: CascadiaCodeNF;
-    margin-top: 14pt;
-    display: flex;
-    gap: 6pt;
-  }
-
-  img#face {
-    flex: 0 0 25%;
-    width: 25%;
-    max-width: 400px;
-    min-width: 120px;
-    height: auto;
-    justify-content: right;
-    object-fit: contain;
+  @media screen and (min-width: 690px) {
+    max-width: 72rem;
+    margin: 0 auto;
   }
 }
 
 a {
   text-decoration: none;
-  color: #7a7;
+  color: var(--accent-color);
 
   &:visited {
-    color: #7a7;
+    color: var(--accent-color);
   }
 
   &:hover {
-    color: #464;
+    color: var(--accent-heavy-color);
   }
 }
 
-.name-wave:hover span {
-  display: inline-block;
-  animation: weight-wave 2s ease-in-out;
+header {
+  display: grid;
+  gap: 0;
+  grid-template-areas:
+    "header-name"
+    "header-ipa"
+    "header-description"
+    "header-links"
+    "header-photo";
+  margin: 4rem 0 2rem 0;
+
+  .header-name {
+    grid-area: header-name;
+
+    font-family: var(--font-sans);
+    font-feature-settings: "calt" on, "ss03", "ss04";
+    font-weight: 500;
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 1.5;
+  }
+
+  .header-ipa {
+    grid-area: header-ipa;
+    margin-top: 0.25rem;
+
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1.5rem;
+  }
+  
+  .header-description {
+    grid-area: header-description;
+    margin-top: 1rem;
+  }
+
+  .header-links {
+    grid-area: header-links;
+
+    display: flex;
+    gap: 0.7rem;
+
+    font-size: 1.3rem;
+    margin-top: 1rem;
+  }
+
+  .header-photo {
+    grid-area: header-photo;
+    width: clamp(100px, 90%, 25rem);
+    margin: 2rem auto;
+  }
+
+
+  @media screen and (min-width: 690px) {
+    grid-template-areas:
+      "xx                 header-photo"
+      "header-name        header-photo"
+      "header-ipa         header-photo"
+      "header-description header-photo"
+      "header-links       header-photo";
+    grid-template-columns: 6fr 2fr;
+    column-gap: clamp(2rem, 4vw, 3rem);
+    margin: 6rem 0;
+
+    .header-name {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .header-photo {
+      margin: 0;
+      width: 100%;
+    }
+  }
+}
+
+hr {
+  border: var(--accent-color) 1.5px solid;
+  width: 80%;
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;
+  margin: 3rem 0;
+
+  &>* {
+    margin: 0.5rem 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 2em 0 0.5rem 0;
+  }
+}
+
+ul, ol {
+  padding-left: 2ch;
+
+  li {
+    padding-left: 1ch;
+  }
+}
+
+footer {
+  margin: 3rem auto 0 auto; 
+  text-align: center;
+
+  @media screen and (min-width: 690px) {
+    font-size: 0.8rem;
+    width: 40rem;
+  }
+
+  p {
+    font-style: italic;
+
+    strong {
+      font-style: normal;
+    }
+  }
+}
+
+.weight-wave:hover span {
+  animation: weight-wave 2s linear;
   animation-delay: calc(var(--i) * 40ms);
 }
 
-
-main {
-  font-family: var(--font-body);
-
-  h3 {
-    margin: 28pt 0 10pt 0;
-    font-weight: 660;
-  }
-
-  ul,
-  ol {
-    padding-left: 2em;
-  }
+@keyframes weight-wave {
+  0%   { font-weight: 500; }
+  25%  { font-weight: 900; }
+  50%  { font-weight: 500; }
+  75%  { font-weight: 100; }
+  100% { font-weight: 500; }
 }
 
 .useless-css:hover {
-  font-family: 'Comic Sans MS';
-  font-size: 12pt;
-  animation: rainbow 2s linear infinite;
-}
+  font-family: "Comic Sans MS";
+  font-size: 0.9em;
 
-@keyframes weight-wave {
-  0%, 100% {font-weight: 500;}
-  25%      {font-weight: 900;}
-  50%      {font-weight: 500;}
-  75%      {font-weight: 100;}
+  span {
+    animation: rainbow 2s linear infinite;
+    animation-delay: calc(var(--i) * 40ms - 1440ms);
+  }
 }
 
 @keyframes rainbow {
-  0%, 100% {color: #f00;}
-  20%      {color: #ff0;}
-  40%      {color: #0f0;}
-  60%      {color: #0ff;}
-  80%      {color: #00f;}
+  0%   { color: #f00; }
+  16%  { color: #ff0; }
+  33%  { color: #0f0; }
+  50%  { color: #0ff; }
+  67%  { color: #00f; }
+  83%  { color: #f0f; }
+  100% { color: #f00; }
 }
