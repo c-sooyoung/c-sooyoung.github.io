@@ -76,6 +76,13 @@
   src: url("../fonts/cascadia-code/CascadiaCodeNFItalic.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: ComicNeue;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/comic-neue/ComicNeue-Bold.woff2") format("woff2");
+}
+
 :root {
   --font-serif: 'MLModern', 'NotoSerifCJKKR', 'Times New Roman', serif;
   --font-sans: 'InterVariable', 'NotoSansCJKKR', sans-serif;
@@ -83,6 +90,8 @@
 
   --body-padding: clamp(1rem, 4vw, 4rem);
 
+  --background-color: #fff;
+  --foreground-color: #000;
   --accent-color: #696;
   --accent-heavy-color: #464;
   --accent-alt-color: rgb(227, 150, 202);
@@ -93,6 +102,16 @@
   @media screen and (min-width: 690px) {
     font-size: clamp(11pt, 2vw, 14pt);
   }
+
+  @media (prefers-color-scheme: dark) {
+    --background-color: #222;
+    --foreground-color: #ddd;
+    --accent-color: #696;
+    --accent-heavy-color: #464;
+    --accent-alt-color: rgb(227, 150, 202);
+    --accent-alt-heavy-color: rgb(188, 99, 160);
+  }
+
 }
 
 .desktop-only {
@@ -115,6 +134,9 @@
 }
 
 body {
+  background-color: var(--background-color);
+  color: var(--foreground-color);
+
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -162,6 +184,17 @@ header {
     font-weight: 500;
     font-size: clamp(2rem, 10vw, 3rem);
     line-height: 1.5;
+
+    .wug-ket {
+      height: 1em;
+      padding-left: 0.1ch;
+
+      /* removed because it is stupid.
+      &:hover {
+      animation: rainbow 2s linear infinite;
+      }
+      */
+    }
   }
 
   .header-ipa {
@@ -253,7 +286,7 @@ footer {
   text-align: center;
 
   @media screen and (min-width: 690px) {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     width: 40rem;
   }
 
@@ -280,7 +313,7 @@ footer {
 }
 
 .useless-css:hover {
-  font-family: "Comic Sans MS";
+  font-family: "Comic Sans MS", "ComicNeue";
   font-size: 0.9em;
 
   span {
